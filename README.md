@@ -4,9 +4,11 @@
 
 | Membre | Badge | Identifiant GitHub | Contributions concrètes |
 |---|---|---|---|
-| KONDO Ibrahim | 20240844 | ibrahimakondo278 | À compléter |
-| SINARE Amar Djalil | 20240853 | Pas de compte GitHub | À compléter |
-| ZONGO Wendabnoma Ezékiel | 20240034 | Pas de compte GitHub | À compléter |
+| KONDO Ibrahim | 20240844 | ibrahimakondo278 | Dépôt du travail sur GitHub |
+| SINARE Amar Djalil | 20240853 | Pas de compte GitHub | Vérification des calculs |
+| ZONGO Wendabnoma Ezékiel | 20240034 | Pas de compte GitHub | Test du code |
+
+Le travail a été relu par tous les membres avant l'envoi.
 
 ## Objectif
 
