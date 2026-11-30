@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}\usepackage{amsmath,booktabs,graphicx,hyperref}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\hypersetup{hidelinks}
+\title{TP2 -- Euler, Heun et RK4}\author{Groupe 16}\date{Méthodes numériques 2 -- S4 -- 2026--2027}
+\begin{document}
+\maketitle
+\vspace{-8mm}
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+N° & Nom et prénoms & Badge\\\midrule
+1 & KONDO Ibrahim & 20240844\\
+2 & SINARE Amar Djalil & 20240853\\
+3 & ZONGO Wendabnoma Ezékiel & 20240034\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Modèle, algorithmes et contrôles}
+On résout $y'=f(t,y)$, $y(a)=y_0$ sur $[a,b]$ avec $N$ pas : $h=(b-a)/N$ et $t_n=a+nh$.
+On obtient $N+1$ valeurs. Par pas, Euler calcule $f$ 1 fois, Heun 2 fois et RK4 4 fois.
+
+\textbf{Q1.} Un pas pour $y'=-2y$, $y_0=1$, $h=0{,}1$.
+Pentes : Euler $k_1=-2$ ; Heun $k_1=-2$, $k_2=-1{,}6$ ; RK4 $k_1=-2$, $k_2=-1{,}8$, $k_3=-1{,}82$, $k_4=-1{,}636$.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Méthode & $y_1$ trouvé & $y_1$ attendu & Écart avec $e^{-0{,}2}$ & Évaluations\\\midrule
+Euler & 0,8 & 0,8 & 0,0187 & 1\\
+Heun & 0,82 & 0,82 & 0,0013 & 2\\
+RK4 & 0,818733 & 0,818733 & 0,0000026 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Q2.} Pour $y'=1$, $y(0)=2$, $N=10$ : les trois méthodes donnent bien $2+t$ (écart inférieur à $10^{-12}$),
+avec $t_0=0$, $t_N=1$, 11 valeurs et des coûts de 10, 20 et 40.
+Pour $y'=t$, $y(0)=0$, $h=0{,}2$ : on trouve 0 (Euler) et 0,02 (Heun et RK4), comme attendu.
+
+\section{Convergence et coût}
+Cas étudié : $y'=-15y$, $y(0)=1$, $t\in[0,1]$, solution exacte $e^{-15t}$.
+$E_N$ est l'erreur maximale aux nœuds et $p=\log(E_N/E_{2N})/\log2$ est l'ordre.
+Nous avons ajouté $N=160$ et $320$ pour mieux voir les ordres.
+\begin{center}
+\begin{tabular}{rr|cc|cc|cc}
+\toprule
+& & \multicolumn{2}{c|}{Euler} & \multicolumn{2}{c|}{Heun} & \multicolumn{2}{c}{RK4}\\
+$N$ & $h$ & $E_N$ & $p$ & $E_N$ & $p$ & $E_N$ & $p$\\\midrule
+5 & 0,2 & 32,0 & non interp. & 97,7 & non interp. & 4,91 & non interp.\\
+10 & 0,1 & 0,723 & 1,70 & 0,402 & 2,77 & 0,0503 & 4,84\\
+20 & 0,05 & 0,222 & 1,44 & 0,0591 & 2,36 & 0,00176 & 4,41\\
+40 & 0,025 & 0,0817 & 1,12 & 0,0115 & 2,21 & $8{,}2\cdot10^{-5}$ & 4,22\\
+80 & 0,0125 & 0,0375 & 1,06 & 0,00248 & 2,10 & $4{,}4\cdot10^{-6}$ & 4,11\\
+160 & 0,00625 & 0,0179 & 1,03 & 0,00058 & 2,05 & $2{,}6\cdot10^{-7}$ & 4,06\\
+320 & 0,003125 & 0,0088 & -- & 0,00014 & -- & $1{,}5\cdot10^{-8}$ & --\\\bottomrule
+\end{tabular}
+\end{center}
+À $N=5$, les trois calculs sont instables : la valeur de $p$ n'a pas de sens.
+La dernière ligne n'a pas de $p$ car il n'y a pas de ligne suivante.
+Les ordres trouvés sont proches de \textbf{1} (Euler), \textbf{2} (Heun) et \textbf{4} (RK4).
+\begin{center}
+\includegraphics[width=0.55\textwidth]{TP2_fig1_convergence.png}
+\end{center}
+
+\textbf{Q5. Même coût (400 évaluations de $f$).}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Méthode & Nombre de pas & Évaluations & Erreur maximale\\\midrule
+Euler & 400 & 400 & 0,0070\\
+Heun & 200 & 400 & 0,00036\\
+RK4 & 100 & 400 & 0,0000018\\\bottomrule
+\end{tabular}
+\end{center}
+Ici, RK4 est le plus précis. Regarder seulement le coût d'un pas ne suffit pas : RK4 coûte plus par pas,
+mais il est beaucoup plus précis. RK4 n'est pas toujours meilleur : avec $h=0{,}2$, il est instable.
+
+\section{Stabilité et application thermique}
+\textbf{Q6.} Pour $y'=\lambda y$ : $y_{n+1}=R(z)\,y_n$ avec $z=\lambda h$. Si $|R|>1$, le calcul est instable.
+\begin{center}
+\begin{tabular}{cc|ccc}
+\toprule
+$h$ & $z$ & Euler & Heun & RK4\\\midrule
+0,2 & $-3$ & $R=-2$ : instable & $R=2{,}5$ : instable & $R=1{,}375$ : instable\\
+0,1 & $-1{,}5$ & $R=-0{,}5$ : stable & $R=0{,}625$ : stable & $R=0{,}273$ : stable\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{TP2_fig2_stabilite.png}
+\end{center}
+Les courbes confirment le tableau. Avec $h=0{,}2$, la valeur est multipliée par un nombre plus grand que 1
+à chaque pas : elle grandit alors que la vraie solution diminue. Une méthode d'ordre élevé n'est donc pas
+stable pour tous les pas. Un calcul stable peut aussi être peu précis : Euler avec $h=0{,}1$ a une erreur de 0,72.
+
+\textbf{Q7.} Euler sur $y'=-10y$, $h=0{,}25$ : $R=1-10\times0{,}25=-1{,}5$. Le signe change à chaque pas et
+la valeur est multipliée par 1,5 : c'est instable. Il faut $h<0{,}2$. Avec $h=0{,}05$ : $R=0{,}5$, c'est stable,
+et l'erreur vaut 0,12. Être stable ne suffit pas : pour être précis, il faut aussi un pas assez petit.
+
+\textbf{Q8.} $C_{\rm th}\theta'$ est en (J/K)$\times$(K/s) = W, comme $P$ et $H(\theta-\theta_a)$ : les unités sont bonnes.
+Équilibre : $\theta_\infty=20+100/10=\mathbf{30}$\,°C. Constante de temps : $\tau=1000/10=\mathbf{100}$\,s.
+La référence $\theta_{\rm ref}$ vérifie l'équation et vaut 20\,°C à $t=0$.
+
+\textbf{Q9.} Sur $[0,1000]$\,s, avec $z=-Hh/C_{\rm th}$ :
+\begin{center}
+\begin{tabular}{rrr|cc|cc|cc}
+\toprule
+& & & \multicolumn{2}{c|}{Euler} & \multicolumn{2}{c|}{Heun} & \multicolumn{2}{c}{RK4}\\
+$N$ & $h$ (s) & $z$ & Erreur (°C) & Éval. & Erreur (°C) & Éval. & Erreur (°C) & Éval.\\\midrule
+100 & 10 & $-0{,}1$ & 0,192 & 100 & 0,0066 & 200 & 0,0000033 & 400\\
+10 & 100 & $-1$ & 3,68 & 10 & 1,32 & 20 & \textbf{0,071} & \textbf{40}\\
+4 & 250 & $-2{,}5$ & 50,6 (instable) & 4 & 69,7 (instable) & 8 & 5,66 & 16\\\bottomrule
+\end{tabular}
+\end{center}
+Avec $h=250$\,s, Euler ($R=-1{,}5$) et Heun ($R=1{,}625$) sont instables, RK4 ($R=0{,}65$) reste stable.
+Le calcul le moins coûteux avec une erreur d'au plus 0,1\,°C est \textbf{RK4 avec $h=100$\,s}
+(40 évaluations, erreur 0,071\,°C). Cette erreur est mesurée aux nœuds seulement.
+
+\textbf{Q10.} Écarts par rapport à $H=10$\,W/K (en °C) :
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+$H$ & $t=0$\,s & $t=100$\,s & $t=500$\,s & $t=1000$\,s & Écart maximal\\\midrule
+8 W/K & 0 & $+0{,}56$ & $+2{,}34$ & $+2{,}50$ & 2,50\\
+12 W/K & 0 & $-0{,}50$ & $-1{,}62$ & $-1{,}67$ & 1,67\\\bottomrule
+\end{tabular}
+\end{center}
+Ces écarts sont bien plus grands que l'erreur de notre calcul (0,071\,°C, mesurée aux nœuds du maillage,
+pas aux mêmes temps). C'est une sensibilité à un paramètre, pas une incertitude mesurée.
+Diminuer $h$ ne corrige pas un mauvais $H$.
+
+\section{Décision, limites et reproduction}
+\textbf{Décision.} Nous choisissons \textbf{RK4 avec un pas de 100\,s} : erreur de 0,071\,°C pour 40 évaluations.
+La température passe de 20\,°C à 30\,°C.
+
+\textbf{Limites.} Le modèle suppose une température uniforme et $P$, $H$, $\theta_a$ constants.
+Les paramètres sont pédagogiques. Une erreur de 2\,W/K sur $H$ change la température de 1,7 à 2,5\,°C,
+soit plus que l'erreur de la méthode.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Dépôt GitHub & \url{https://github.com/ibrahimakondo278/TP2-EDO-S4-G16}\\
+Commit final & [lien du commit à compléter]\\
+Version Scilab & Scilab 2024.0.0\\
+Relance & \texttt{exec("TP\_02\_Application\_Etudiant.sce",-1)}\\\bottomrule
+\end{tabular}
+\end{center}
+Le ZIP déposé correspond au commit final.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Membre & Contribution\\\midrule
+KONDO Ibrahim & [à compléter]\\
+SINARE Amar Djalil & [à compléter]\\
+ZONGO Wendabnoma Ezékiel & [à compléter]\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Sources et aides.} Sujet du TP2 et kit Scilab fourni. Une IA a été utilisée pour compléter
+le code, faire les calculs et rédiger ce rapport.
+\end{document}

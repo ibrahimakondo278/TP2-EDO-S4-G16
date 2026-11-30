@@ -1,0 +1,22 @@
+methode_id;methode;N;h;z;R;abs_R;stabilite;Emax;nfev;p_vers_ligne_suivante;ordre_interpretable
+1;euler;5;0.2;-3;-2;2;instable (oscillation amplifiee);3.200000e+01;5;5.4677;non : calcul instable
+1;euler;10;0.1;-1.5;-0.5;0.5;stable (oscillation amortie);7.231302e-01;10;1.7013;oui
+1;euler;20;0.05;-0.75;0.25;0.25;stable (decroissance monotone);2.223666e-01;20;1.4438;oui
+1;euler;40;0.025;-0.375;0.625;0.625;stable (decroissance monotone);8.174155e-02;40;1.1237;oui
+1;euler;80;0.0125;-0.1875;0.8125;0.8125;stable (decroissance monotone);3.751303e-02;80;1.0640;oui
+1;euler;160;0.00625;-0.09375;0.90625;0.90625;stable (decroissance monotone);1.794254e-02;160;1.0286;oui
+1;euler;320;0.003125;-0.046875;0.953125;0.953125;stable (decroissance monotone);8.795201e-03;320;Nan;non : pas de ligne suivante
+2;heun;5;0.2;-3;2.5;2.5;instable (croissance monotone);9.765625e+01;10;7.9248;non : calcul instable
+2;heun;10;0.1;-1.5;0.625;0.625;stable (decroissance monotone);4.018698e-01;20;2.7656;oui
+2;heun;20;0.05;-0.75;0.53125;0.53125;stable (decroissance monotone);5.909640e-02;40;2.3611;oui
+2;heun;40;0.025;-0.375;0.695312;0.695312;stable (decroissance monotone);1.150295e-02;80;2.2113;oui
+2;heun;80;0.0125;-0.1875;0.830078;0.830078;stable (decroissance monotone);2.483857e-03;160;2.1025;oui
+2;heun;160;0.00625;-0.09375;0.910645;0.910645;stable (decroissance monotone);5.783845e-04;320;2.0512;oui
+2;heun;320;0.003125;-0.046875;0.954224;0.954224;stable (decroissance monotone);1.395554e-04;640;Nan;non : pas de ligne suivante
+3;rk4;5;0.2;-3;1.375;1.375;instable (croissance monotone);4.914886e+00;20;6.6102;non : calcul instable
+3;rk4;10;0.1;-1.5;0.273438;0.273438;stable (decroissance monotone);5.030734e-02;40;4.8416;oui
+3;rk4;20;0.05;-0.75;0.474121;0.474121;stable (decroissance monotone);1.754541e-03;80;4.4125;oui
+3;rk4;40;0.025;-0.375;0.687347;0.687347;stable (decroissance monotone);8.238767e-05;160;4.2195;oui
+3;rk4;80;0.0125;-0.1875;0.829031;0.829031;stable (decroissance monotone);4.422363e-06;320;4.1108;oui
+3;rk4;160;0.00625;-0.09375;0.91051;0.91051;stable (decroissance monotone);2.559580e-07;640;4.0559;oui
+3;rk4;320;0.003125;-0.046875;0.954207;0.954207;stable (decroissance monotone);1.538898e-08;1280;Nan;non : pas de ligne suivante
