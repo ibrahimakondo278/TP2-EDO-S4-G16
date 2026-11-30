@@ -67,4 +67,4 @@ exec("TP_02_Application_Etudiant.sce", -1);
 - Sujet du TP2 et kit Scilab fourni.
 - Code fourni dans le kit : solveur, méthode d'Euler, test constant, fonction `ordre_edo`.
 - Nos ajouts : Heun, RK4, contrôles Q1/Q2, calculs Q3 à Q10, CSV et figures.
-- Une IA a été utilisée pour compléter le code, faire les calculs et rédiger le rapport.
+-Une IA a été utilisée pour rédiger le rapport LaTeX et pour nous aider à trouver et corriger une erreur dans notre code .
